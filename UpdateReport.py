@@ -111,7 +111,7 @@ sub = reportApi.format(reportCode = 333, month = date.month, year = date.year, f
 Ipo = pd.DataFrame(json.loads(requests.get(ipo).content)['reportTableData'])
 Gmp = pd.DataFrame(json.loads(requests.get(gmp).content)['reportTableData'])
 Sub = pd.DataFrame(json.loads(requests.get(sub).content)['reportTableData'])
-print(Sub.head())
+
 ipoCols = ["IPO", "IPO Size",   "P/E",  "IPO Price",    "Lot",  "~id", "~Srt_Open", "~Srt_Close",   "~Srt_BoA_Dt",  "~Str_Listing", "~URLRewrite_Folder_Name"]
 gmpCols = ["Sub",   "~id",  "Updated-On",   "~urlrewrite_folder_name",  "~gmp_percent_calc"]
 subCols = ["Total", "QIB",  "SHNI", "BHNI", "NII",  "RII",  "~id",  "~URLRewrite_Folder_Name"]
@@ -133,7 +133,7 @@ ipoTable['BoA'] = ipoTable['BoA'].apply(lambda x: datetime.strptime(x, "%Y-%m-%d
 ipoTable['Listing'] = ipoTable['Listing'].apply(lambda x: datetime.strptime(x, "%Y-%m-%d").date())
 
 gmpTable['GMP'] = gmpTable['GMP'].apply(lambda x: float(str(x if x != '' else '0')))
-subTable['Total'] = subTable['Total'].apply(lambda x: bs(x,'html.parser').find('b').get_text())
+subTable['Total'] = subTable['Total'].apply(lambda x: bs(x,'html.parser').find('b').get_text() if x else "0.0")
 subTable['Subscribed'] = subTable['Total'] + subTable['RII'].apply(lambda x: f' (RII: {x})')
 
 # Filtering to Active and Upcoming

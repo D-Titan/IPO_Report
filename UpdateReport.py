@@ -111,7 +111,7 @@ sub = reportApi.format(reportCode = 333, month = date.month, year = date.year, f
 Ipo = pd.DataFrame(json.loads(requests.get(ipo).content)['reportTableData'])
 Gmp = pd.DataFrame(json.loads(requests.get(gmp).content)['reportTableData'])
 Sub = pd.DataFrame(json.loads(requests.get(sub).content)['reportTableData'])
-
+print(Sub.head())
 ipoCols = ["IPO", "IPO Size",   "P/E",  "IPO Price",    "Lot",  "~id", "~Srt_Open", "~Srt_Close",   "~Srt_BoA_Dt",  "~Str_Listing", "~URLRewrite_Folder_Name"]
 gmpCols = ["Sub",   "~id",  "Updated-On",   "~urlrewrite_folder_name",  "~gmp_percent_calc"]
 subCols = ["Total", "QIB",  "SHNI", "BHNI", "NII",  "RII",  "~id",  "~URLRewrite_Folder_Name"]
